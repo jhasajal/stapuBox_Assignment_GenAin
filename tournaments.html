@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chess Tournaments 2025</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .tournament-box {
+            transition: all 0.3s ease;
+        }
+        .tournament-box:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+        .level-badge {
+            font-size: 0.75rem;
+            padding: 0.25rem 0.5rem;
+            border-radius: 9999px;
+        }
+        .international {
+            background-color: #3b82f6;
+            color: white;
+        }
+        .national {
+            background-color: #10b981;
+            color: white;
+        }
+        .regional {
+            background-color: #f59e0b;
+            color: white;
+        }
+        .college {
+            background-color: #8b5cf6;
+            color: white;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 min-h-screen">
+    <div class="container mx-auto px-4 py-8">
+        <header class="text-center mb-12">
+            <h1 class="text-4xl font-bold text-gray-800 mb-2">Chess Tournaments 2025</h1>
+            <p class="text-lg text-gray-600">Upcoming chess events from around the world</p>
+            <div class="mt-6 flex justify-center space-x-4">
+                <button class="filter-btn px-4 py-2 rounded-full bg-blue-600 text-white hover:bg-blue-700 transition" data-filter="all">All Tournaments</button>
+                <button class="filter-btn px-4 py-2 rounded-full bg-gray-200 hover:bg-gray-300 transition" data-filter="international">International</button>
+                <button class="filter-btn px-4 py-2 rounded-full bg-gray-200 hover:bg-gray-300 transition" data-filter="national">National</button>
+                <button class="filter-btn px-4 py-2 rounded-full bg-gray-200 hover:bg-gray-300 transition" data-filter="regional">Regional</button>
+                <button class="filter-btn px-4 py-2 rounded-full bg-gray-200 hover:bg-gray-300 transition" data-filter="college">College</button>
+            </div>
+        </header>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="tournaments-container">
+            <!-- Tournament cards will be inserted here by JavaScript -->
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const tournaments = [
+                {
+                    tournament_name: "Hikaru's Second Annual Chess 4 The Masses 2025",
+                    level: "international",
+                    start_date: "2025-08-13",
+                    end_date: "2025-08-13",
+                    official_url: "https://www.chess.com/events/2025-hikarus-second-annual-chess-4-the-masses",
+                    tournament_image: "https://images.chesscomfiles.com/uploads/v1/event/bae17816-7207-11f0-bdcf-499a18e11e76-2.26255cb6.320x180o.bcfb77521592.png",
+                    summary: "Online rapid tournament organized by Hikaru Nakamura, featuring a large open field and charity focus."
+                },
+                {
+                    tournament_name: "2025 British Chess Championships",
+                    level: "national",
+                    start_date: "2025-07-31",
+                    end_date: "2025-08-10",
+                    official_url: "https://www.chess.com/events/info/2025-british-chess-championships",
+                    tournament_image: "https://images.chesscomfiles.com/uploads/v1/event_index/baf30670-6277-11f0-9586-294da9c2f8fe-1.3f442e03.320x180o.2aa0e10fee7f.jpg",
+                    summary: "Annual national championship determining the British champion across multiple categories."
+                },
+                {
+                    tournament_name: "Dortmund Sparkassen Chess Trophy 2025",
+                    level: "international",
+                    start_date: "2025-08-02",
+                    end_date: "2025-08-10",
+                    official_url: "https://www.chess.com/events/info/2025-dortmund-sparkassen-chess-trophy",
+                    tournament_image: "https://images.chesscomfiles.com/uploads/v1/event_index/90128d8a-6de0-11f0-ba81-c978f597b2ce-1.8ebbf901.320x180o.e84ee7373fbe.jpg",
+                    summary: "High‑level open tournament in Dortmund, Germany, attracting strong grandmasters and titled players."
+                },
+                {
+                    tournament_name: "Collegiate Chess League: Summer 2025",
+                    level: "college",
+                    start_date: "2025-07-10",
+                    end_date: "2025-08-09",
+                    official_url: "https://www.chess.com/events/info/2025-collegiate-chess-league-summer",
+                    tournament_image: "https://images.chesscomfiles.com/uploads/v1/event_index/abb38782-4aff-11f0-a9be-f396377c4b55-1.a5dbd52c.320x180o.232dda776e5d.png",
+                    summary: "Online league for college teams, featuring rapid and blitz formats across the summer."
+                },
+                {
+                    tournament_name: "Kaggle Game Arena Chess Exhibition Tournament 2025",
+                    level: "international",
+                    start_date: "2025-08-04",
+                    end_date: "2025-08-07",
+                    official_url: "https://www.chess.com/events/2025-kaggle-game-arena",
+                    tournament_image: "https://images.chesscomfiles.com/uploads/v1/event/7c957b76-6cb1-11f0-ac1d-8984eb9bcc07-2.c9bc9155.320x180o.17d1091f4fce.png",
+                    summary: "Online exhibition tournament organized by Kaggle, open to all skill levels."
+                },
+                {
+                    tournament_name: "Gukesh vs Duda | Katowice 2025",
+                    level: "international",
+                    start_date: "2025-08-07",
+                    end_date: "2025-08-07",
+                    official_url: "https://www.chess.com/events/2025-katowice-gukesh-duda",
+                    tournament_image: "https://images.chesscomfiles.com/uploads/v1/event/05668792-72fc-11f0-af4f-079cb06a8ccc-2.5a276e28.320x180o.acf2dd3e8ae0.jpg",
+                    summary: "One‑day exhibition match between Gukesh and Duda in Katowice, Poland."
+                },
+                {
+                    tournament_name: "24th European Youth Blitz Championship 2025",
+                    level: "international",
+                    start_date: "2025-08-06",
+                    end_date: "2025-08-07",
+                    official_url: "https://www.chess.com/events/info/24th-european-youth-blitz-championship-2025",
+                    tournament_image: "https://images.chesscomfiles.com/uploads/v1/event_index/66d066e2-730b-11f0-b9bf-65b3f3f229d7-1.cfce2273.320x180o.452be9600ab3.png",
+                    summary: "Continental youth blitz championship for European players under 18."
+                },
+                {
+                    tournament_name: "12th Annual Washington International Championship",
+                    level: "international",
+                    start_date: "2025-08-09",
+                    end_date: "2025-08-13",
+                    official_url: "https://www.chess.com/events/12th-annual-washington-international-championship",
+                    tournament_image: "https://images.chesscomfiles.com/uploads/v1/event/974ed482-725e-11f0-94ea-db22b801d953-2.8e38381d.320x180o.6dd991c09168.png",
+                    summary: "Open international tournament held in Washington, D.C., featuring strong grandmaster field."
+                },
+                {
+                    tournament_name: "Montenegro Junior Chess Championship 2025",
+                    level: "national",
+                    start_date: "2025-08-08",
+                    end_date: "2025-08-13",
+                    official_url: "https://www.chess.com/events/info/montenegro-junior-chess-championship",
+                    tournament_image: "https://images.chesscomfiles.com/uploads/v1/event_index/569595e0-742d-11f0-bd0c-53b1c94e12f7-1.7547ddf8.320x180o.4fbbdf7b277f.webp",
+                    summary: "National junior championship of Montenegro, open to youth players."
+                },
+                {
+                    tournament_name: "July Mass Uprising Open 2025",
+                    level: "regional",
+                    start_date: "2025-08-07",
+                    end_date: "2025-08-13",
+                    official_url: "https://www.chess.com/events/july-mass-uprising-open-2025",
+                    tournament_image: "https://images.chesscomfiles.com/uploads/v1/event/c0187898-73c9-11f0-949c-1999f54f756a-2.daa2d23d.320x180o.42eac259ea37.jpg",
+                    summary: "Open tournament with a social‑justice theme, open to all rating categories."
+                },
+                {
+                    tournament_name: "Almaty Region Open | Qonaev Cup 2025",
+                    level: "regional",
+                    start_date: "2025-08-03",
+                    end_date: "2025-08-12",
+                    official_url: "https://www.chess.com/events/info/2025-almaty-region-open-qonaev-cup",
+                    tournament_image: "https://images.chesscomfiles.com/uploads/v1/event_index/18e2e1d4-6df3-11f0-bef5-5999e4334e4f-1.9af30b00.320x180o.613047644ad2.png",
+                    summary: "Regional open tournament in Almaty, Kazakhstan, with both open and junior sections."
+                },
+                {
+                    tournament_name: "Chinese Chess League Division B",
+                    level: "national",
+                    start_date: "2025-08-05",
+                    end_date: "2025-08-11",
+                    official_url: "https://www.chess.com/events/2025-chinese-chess-league-division-b",
+                    tournament_image: "https://images.chesscomfiles.com/uploads/v1/event/057e13a4-721f-11f0-a651-4b7cd56fb7b6-2.1317ef3a.320x180o.5deb149e6e5e.png",
+                    summary: "Second division of the Chinese Chess League, featuring professional and upcoming players."
+                },
+                {
+                    tournament_name: "Open Internazionale Omegna 2025",
+                    level: "international",
+                    start_date: "2025-08-08",
+                    end_date: "2025-08-10",
+                    official_url: "https://www.chess.com/events/open-internazionale-omegna-2025",
+                    tournament_image: "https://images.chesscomfiles.com/uploads/v1/event/e85c0dcc-730d-11f0-bd12-d7bbe8174d59-2.baa54c8c.320x180o.d5d09a5f4963.jpg",
+                    summary: "Open tournament in Omegna, Italy, open to all players with a Swiss system."
+                },
+                {
+                    tournament_name: "Tringov Memorial 2025",
+                    level: "international",
+                    start_date: "2025-08-02",
+                    end_date: "2025-08-10",
+                    official_url: "https://www.chess.com/events/2025-tringov-memorial",
+                    tournament_image: "https://images.chesscomfiles.com/uploads/v1/event/556fd908-7038-11f0-bede-e7817c6b97e0-2.bc8c5ce2.320x180o.0a9aa620732d.jpg",
+                    summary: "Memorial tournament honoring Tringov, featuring a strong open field."
+                },
+                {
+                    tournament_name: "4º Festival Internacional de Catas Altas/MG | 6º Caraça Chess Open | RPD",
+                    level: "international",
+                    start_date: "2025-08-09",
+                    end_date: "2025-08-10",
+                    official_url: "https://www.chess.com/events/4festival-internacional-de-catas-altasmg-6caraca-chess-open-rpd",
+                    tournament_image: "https://images.chesscomfiles.com/uploads/v1/event/cf8840ee-72e1-11f0-8edd-5f5559ab9a89-2.3af5d48c.320x180o.770fbf21d3b7.png",
+                    summary: "Brazilian international festival featuring multiple open events."
+                },
+                {
+                    tournament_name: "Lira Vendrellenca August IM Norm Tournament 2025",
+                    level: "international",
+                    start_date: "2025-08-03",
+                    end_date: "2025-08-10",
+                    official_url: "https://www.chess.com/events/tancat-mi-agost-2025-lira-vendrellenca",
+                    tournament_image: "https://images.chesscomfiles.com/uploads/v1/event/b90faa08-6c62-11f0-b930-57358e4d9c2b-2.0c3b7129.320x180o.96ca514e735e.png",
+                    summary: "Norm tournament in Spain offering IM title norms."
+                },
+                {
+                    tournament_name: "4. Kurt-Pape-Open 2025",
+                    level: "regional",
+                    start_date: "2025-08-07",
+                    end_date: "2025-08-10",
+                    official_url: "https://www.chess.com/events/info/4-kurt-pape-open-2025",
+                    tournament_image: "https://images.chesscomfiles.com/uploads/v1/event_index/d6bd23e0-6ba0-11f0-8ff9-01ef343c2436-1.0135d827.320x180o.71afb6b82cd2.jpg",
+                    summary: "Regional open tournament in Germany, named after Kurt Pape."
+                },
+                {
+                    tournament_name: "$1000 Summer Action by DK Chess",
+                    level: "international",
+                    start_date: "2025-08-09",
+                    end_date: "2025-08-09",
+                    official_url: "https://www.chess.com/events/1000-summer-action",
+                    tournament_image: "https://images.chesscomfiles.com/uploads/v1/event/eb03daf4-74ad-11f0-a5bc-fd719ccb7121-2.681ab0a1.320x180o.359cbeb18d42.png",
+                    summary: "Oneday online tournament with a $1000 prize pool, organized by DK Chess."
+                }
+            ];
+
+            const container = document.getElementById('tournaments-container');
+            
+            // Function to create tournament cards
+            function createTournamentCards(filter = 'all') {
+                container.innerHTML = '';
+                
+                const filteredTournaments = filter === 'all' 
+                    ? tournaments 
+                    : tournaments.filter(t => t.level === filter);
+                
+                filteredTournaments.forEach(tournament => {
+                    const card = document.createElement('div');
+                    card.className = `tournament-box bg-white rounded-lg overflow-hidden shadow-md ${tournament.level}`;
+                    
+                    // Format dates
+                    const startDate = new Date(tournament.start_date);
+                    const endDate = new Date(tournament.end_date);
+                    const dateOptions = { year: 'numeric', month: 'short', day: 'numeric' };
+                    const dateString = startDate.toLocaleDateString('en-US', dateOptions) === endDate.toLocaleDateString('en-US', dateOptions)
+                        ? startDate.toLocaleDateString('en-US', dateOptions)
+                        : `${startDate.toLocaleDateString('en-US', dateOptions)} - ${endDate.toLocaleDateString('en-US', dateOptions)}`;
+                    
+                    card.innerHTML = `
+                        <div class="relative">
+                            <img src="${tournament.tournament_image}" alt="${tournament.tournament_name}" class="w-full h-48 object-cover">
+                            <span class="level-badge ${tournament.level} absolute top-2 right-2">${tournament.level.charAt(0).toUpperCase() + tournament.level.slice(1)}</span>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold text-gray-800 mb-2">${tournament.tournament_name}</h3>
+                            <div class="flex items-center text-gray-600 mb-3">
+                                <i class="far fa-calendar-alt mr-2"></i>
+                                <span>${dateString}</span>
+                            </div>
+                            <p class="text-gray-700 mb-4">${tournament.summary}</p>
+                            <div class="flex justify-between items-center">
+                                <a href="${tournament.official_url}" target="_blank" class="text-blue-600 hover:text-blue-800 font-medium flex items-center">
+                                    <i class="fas fa-external-link-alt mr-2"></i> Official Site
+                                </a>
+                                <button class="share-btn px-3 py-1 bg-gray-100 rounded-full text-gray-600 hover:bg-gray-200 transition" data-url="${tournament.official_url}">
+                                    <i class="fas fa-share-alt"></i>
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                    
+                    container.appendChild(card);
+                });
+                
+                // Add event listeners to share buttons
+                document.querySelectorAll('.share-btn').forEach(btn => {
+                    btn.addEventListener('click', function() {
+                        const url = this.getAttribute('data-url');
+                        if (navigator.share) {
+                            navigator.share({
+                                title: 'Check out this chess tournament',
+                                url: url
+                            }).catch(console.error);
+                        } else {
+                            // Fallback for browsers that don't support Web Share API
+                            prompt('Copy this link to share:', url);
+                        }
+                    });
+                });
+            }
+            
+            // Initial load
+            createTournamentCards();
+            
+            // Filter functionality
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    // Update active button styling
+                    document.querySelectorAll('.filter-btn').forEach(b => {
+                        if (b === this) {
+                            b.classList.remove('bg-gray-200');
+                            b.classList.add('bg-blue-600', 'text-white');
+                        } else {
+                            b.classList.remove('bg-blue-600', 'text-white');
+                            b.classList.add('bg-gray-200');
+                        }
+                    });
+                    
+                    // Filter tournaments
+                    const filter = this.getAttribute('data-filter');
+                    createTournamentCards(filter);
+                });
+            });
+        });
+    </script>
+</body>
+</html>
